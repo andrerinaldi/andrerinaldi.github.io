@@ -310,6 +310,74 @@
       margin-bottom: 6px;
     }
 
+    /* company groups: one block per employer, roles listed under it */
+    .co-group { margin-bottom: var(--s5); }
+    .co-group:last-child { margin-bottom: 0; }
+
+    .co-head,
+    .sub-co-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--s1) var(--s2);
+    }
+
+    .co-head {
+      padding-bottom: 10px;
+      margin-bottom: var(--s2);
+      border-bottom: 1px solid var(--surface-container);
+    }
+
+    .co-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .co-brand a { display: block; flex-shrink: 0; }
+    .co-brand a:hover { text-decoration: none; }
+
+    .co-logo {
+      display: block;
+      height: 28px;
+      width: auto;
+      max-width: 150px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .co-name {
+      font-family: var(--ff-headline);
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--primary);
+    }
+
+    .co-meta {
+      font-size: 0.70rem;
+      color: var(--outline);
+    }
+
+    /* roles hang off a thin rule under the company header */
+    .co-roles {
+      margin-left: 3px;
+      padding-left: var(--s3);
+      border-left: 2px solid var(--outline-variant);
+    }
+
+    .sub-co { margin-bottom: var(--s4); }
+    .sub-co:last-child { margin-bottom: 0; }
+
+    .sub-co-head { margin-bottom: 10px; }
+    .sub-co-head .co-logo { height: 22px; max-width: 140px; }
+    .sub-co-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
     .exp-bullets { list-style: none; }
     .exp-bullets li {
       font-size: 0.80rem;
@@ -462,6 +530,16 @@
       .cv-footer { display: none; }
       a { color: inherit !important; text-decoration: none !important; }
       .exp-item { page-break-inside: avoid; }
+      .co-head, .sub-co-head { break-after: avoid; page-break-after: avoid; }
+      /* tighter rhythm so the whole experience section fits on page one */
+      .cv-section { margin-bottom: 28px; }
+      .co-group { margin-bottom: 20px; }
+      .co-head { padding-bottom: 6px; margin-bottom: 10px; }
+      .co-logo { height: 22px; }
+      .sub-co { margin-bottom: 16px; }
+      .sub-co-head { margin-bottom: 6px; }
+      .sub-co-head .co-logo { height: 18px; }
+      .exp-item { margin-bottom: 14px; }
       .edu-grid { grid-template-columns: 1fr 1fr; }
       #education { break-before: page; }
     }
@@ -570,80 +648,158 @@
       <div class="cv-section" id="experience">
         <h2>Work Experience</h2>
 
-        <div class="exp-item">
-          <div class="exp-header">
-            <span class="exp-role">Head of Practice</span>
-            <span class="exp-date">May 2025 — Present</span>
+        <!-- Gruppo Euris: Responsa, EurisIT and GetConnected under one header -->
+        <div class="co-group">
+          <div class="co-head">
+            <div class="co-brand">
+              <a href="https://www.euris.it" target="_blank" rel="noopener"><img src="assets/logos/euris.svg" alt="Gruppo Euris logo" class="co-logo"></a>
+              <div>
+                <div class="co-name">Gruppo Euris</div>
+                <div class="co-meta">Bologna · Hybrid</div>
+              </div>
+            </div>
+            <span class="exp-date">Jun 2018 — Present</span>
           </div>
-          <div class="exp-company"><a href="https://responsa.ai/" target="_blank" rel="noopener">Responsa</a> · <a href="https://www.euris.it" target="_blank" rel="noopener">Gruppo Euris</a> · Bologna, Hybrid</div>
-          <ul class="exp-bullets">
-            <li>Executive role: shifted from hands-on engineering to strategic management following org restructuring</li>
-            <li>Delegated all technical and delivery ownership to the team; focused on technology trends and business growth</li>
-            <li>Redesigned the practice's value proposition — unlocked a new market segment and accelerated client acquisition</li>
-            <li>Partnered with commercial director to restructure sales strategy and drive a new market approach for Responsa</li>
-          </ul>
+
+          <div class="co-roles">
+
+            <div class="sub-co">
+              <div class="sub-co-head">
+                <div class="co-brand">
+                  <a href="https://responsa.ai/" target="_blank" rel="noopener"><img src="assets/logos/responsa.png" alt="Responsa logo" class="co-logo"></a>
+                  <span class="sub-co-name">Responsa</span>
+                </div>
+                <span class="exp-date">Sep 2020 — Present</span>
+              </div>
+
+              <div class="exp-item">
+                <div class="exp-header">
+                  <span class="exp-role">Head of Practice</span>
+                  <span class="exp-date">May 2025 — Present</span>
+                </div>
+                <ul class="exp-bullets">
+                  <li>Executive role: shifted from hands-on engineering to strategic management following org restructuring</li>
+                  <li>Delegated all technical and delivery ownership to the team; focused on technology trends and business growth</li>
+                  <li>Redesigned the practice's value proposition — unlocked a new market segment and accelerated client acquisition</li>
+                  <li>Partnered with commercial director to restructure sales strategy and drive a new market approach for Responsa</li>
+                </ul>
+              </div>
+
+              <div class="exp-item">
+                <div class="exp-header">
+                  <span class="exp-role">CTO</span>
+                  <span class="exp-date">Oct 2023 — Apr 2025 · 1y 7m</span>
+                </div>
+                <ul class="exp-bullets">
+                  <li>Full ownership of technical direction and team leadership during a period of massive AI-driven industry transformation</li>
+                  <li>Modernized a heavily legacy monolithic architecture (H-Farm, 2013 origin) while maintaining continuous delivery</li>
+                  <li>Integrated LLMs and Generative AI into the conversational product — keeping the platform highly competitive</li>
+                  <li>Bridged engineering and corporate strategy; expanded scope into business logic and high-level decision-making</li>
+                </ul>
+              </div>
+
+              <div class="exp-item">
+                <div class="exp-header">
+                  <span class="exp-role">Senior Software Engineer</span>
+                  <span class="exp-date">Sep 2020 — Sep 2023 · 3y 1m</span>
+                </div>
+                <ul class="exp-bullets">
+                  <li>Core platform stabilization and capability improvement for Customer Support and Employee Experience markets</li>
+                  <li>Early mover on AI integration: led the shift toward LLM-powered features as Generative AI emerged</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-co">
+              <div class="sub-co-head">
+                <span class="sub-co-name">EurisIT</span>
+                <span class="exp-date">Dec 2018 — Feb 2021</span>
+              </div>
+              <div class="exp-item">
+                <div class="exp-header">
+                  <span class="exp-role">Senior Software Engineer &amp; Deputy Tech Lead</span>
+                  <span class="exp-date">2y 3m</span>
+                </div>
+                <ul class="exp-bullets">
+                  <li>Deputy Tech Lead supporting a cross-functional team of 6 engineers; drove code quality, technical standards, junior mentoring</li>
+                  <li>Built and shipped an international high-traffic e-commerce platform for a luxury Italian home appliance brand (Bloomreach)</li>
+                  <li>Full-stack: Java, Node.js, Angular, React, TypeScript</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-co">
+              <div class="sub-co-head">
+                <div class="co-brand">
+                  <a href="https://getconnected.it/" target="_blank" rel="noopener"><img src="assets/logos/getconnected.png" alt="GetConnected logo" class="co-logo"></a>
+                  <span class="sub-co-name">GetConnected</span>
+                </div>
+                <span class="exp-date">Jun 2018 — Sep 2019</span>
+              </div>
+              <div class="exp-item">
+                <div class="exp-header">
+                  <span class="exp-role">Mobile Software Engineer</span>
+                  <span class="exp-date">1y 4m</span>
+                </div>
+                <ul class="exp-bullets">
+                  <li>Native Android (Java, Kotlin) and iOS (Swift, SwiftUI) development in a 5-person team across digital commerce and IoT</li>
+                  <li>Retail app for a major Italian sports &amp; outdoor brand, supporting in-store staff with product search and out-of-stock ordering</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
         </div>
 
-        <div class="exp-item">
-          <div class="exp-header">
-            <span class="exp-role">CTO</span>
-            <span class="exp-date">Oct 2023 — Apr 2025 · 1y 7m</span>
+        <!-- Cosmobile -->
+        <div class="co-group">
+          <div class="co-head">
+            <div class="co-brand">
+              <a href="https://www.cosmobile.com/" target="_blank" rel="noopener"><img src="assets/logos/cosmobile.svg" alt="Cosmobile logo" class="co-logo"></a>
+              <div>
+                <div class="co-name">Cosmobile srl</div>
+                <div class="co-meta">Forlì-Cesena</div>
+              </div>
+            </div>
+            <span class="exp-date">May 2017 — Jun 2018</span>
           </div>
-          <div class="exp-company"><a href="https://responsa.ai/" target="_blank" rel="noopener">Responsa</a> · <a href="https://www.euris.it" target="_blank" rel="noopener">Gruppo Euris</a> · Bologna, Hybrid</div>
-          <ul class="exp-bullets">
-            <li>Full ownership of technical direction and team leadership during a period of massive AI-driven industry transformation</li>
-            <li>Modernized a heavily legacy monolithic architecture (H-Farm, 2013 origin) while maintaining continuous delivery</li>
-            <li>Integrated LLMs and Generative AI into the conversational product — keeping the platform highly competitive</li>
-            <li>Bridged engineering and corporate strategy; expanded scope into business logic and high-level decision-making</li>
-          </ul>
+          <div class="co-roles">
+            <div class="exp-item">
+              <div class="exp-header">
+                <span class="exp-role">Mobile Software Engineer</span>
+                <span class="exp-date">1y 2m</span>
+              </div>
+              <ul class="exp-bullets">
+                <li>Led the mobile team and redefined its development standards</li>
+                <li>Drove the full rebuild of the Order Sender Android app, the flagship product for sales agents, with a direct effect on retention and revenue</li>
+              </ul>
+            </div>
+          </div>
         </div>
 
-        <div class="exp-item">
-          <div class="exp-header">
-            <span class="exp-role">Senior Software Engineer</span>
-            <span class="exp-date">Sep 2020 — Sep 2023 · 3y 1m</span>
+        <!-- SPOT -->
+        <div class="co-group">
+          <div class="co-head">
+            <div class="co-brand">
+              <a href="https://www.spot.it" target="_blank" rel="noopener"><img src="assets/logos/spot.svg" alt="SPOT logo" class="co-logo"></a>
+              <div>
+                <div class="co-name">SPOT. digital made simple</div>
+                <div class="co-meta">Forlì-Cesena</div>
+              </div>
+            </div>
+            <span class="exp-date">Nov 2012 — May 2017</span>
           </div>
-          <div class="exp-company"><a href="https://responsa.ai/" target="_blank" rel="noopener">Responsa</a> · <a href="https://www.euris.it" target="_blank" rel="noopener">Gruppo Euris</a> · Bologna, Hybrid</div>
-          <ul class="exp-bullets">
-            <li>Core platform stabilization and capability improvement for Customer Support and Employee Experience markets</li>
-            <li>Early mover on AI integration: led the shift toward LLM-powered features as Generative AI emerged</li>
-          </ul>
-        </div>
-
-        <div class="exp-item">
-          <div class="exp-header">
-            <span class="exp-role">Senior Software Engineer &amp; Deputy Tech Lead</span>
-            <span class="exp-date">Dec 2018 — Feb 2021 · 2y 3m</span>
+          <div class="co-roles">
+            <div class="exp-item">
+              <div class="exp-header">
+                <span class="exp-role">Android Engineer</span>
+                <span class="exp-date">4y 7m</span>
+              </div>
+              <ul class="exp-bullets">
+                <li>From university intern to sole point of contact for Technogym's PM team: owned estimation, development, and deployment across the full Technogym mobile ecosystem</li>
+              </ul>
+            </div>
           </div>
-          <div class="exp-company"><a href="https://www.euris.it" target="_blank" rel="noopener">EurisIT · Gruppo Euris</a> · Bologna</div>
-          <ul class="exp-bullets">
-            <li>Deputy Tech Lead supporting a cross-functional team of 6 engineers; drove code quality, technical standards, junior mentoring</li>
-            <li>Built and shipped an international high-traffic e-commerce platform for a luxury Italian home appliance brand (Bloomreach)</li>
-            <li>Full-stack: Java, Node.js, Angular, React, TypeScript</li>
-          </ul>
-        </div>
-
-        <div class="exp-item">
-          <div class="exp-header">
-            <span class="exp-role">Mobile Software Engineer</span>
-            <span class="exp-date">May 2017 — Sep 2019 · 2y 4m</span>
-          </div>
-          <div class="exp-company"><a href="https://www.cosmobile.com/" target="_blank" rel="noopener">Cosmobile srl</a> &amp; GetConnected (<a href="https://www.euris.it" target="_blank" rel="noopener">Gruppo Euris</a>) · Forlì-Cesena / Bologna</div>
-          <ul class="exp-bullets">
-            <li>Led mobile team at Cosmobile; drove full rebuild of Order Sender Android app — directly improved retention and revenue</li>
-            <li>At GetConnected: native Android (Java, Kotlin) and iOS (Swift, SwiftUI) in a 5-person team across digital commerce and IoT</li>
-          </ul>
-        </div>
-
-        <div class="exp-item">
-          <div class="exp-header">
-            <span class="exp-role">Android Engineer</span>
-            <span class="exp-date">Nov 2012 — May 2017 · 4y 7m</span>
-          </div>
-          <div class="exp-company"><a href="https://www.spot.it" target="_blank" rel="noopener">SPOT. digital made simple</a> · Forlì-Cesena</div>
-          <ul class="exp-bullets">
-            <li>From university intern to sole point of contact for Technogym's PM team: owned estimation, development, and deployment across the full Technogym mobile ecosystem</li>
-          </ul>
         </div>
 
       </div>
